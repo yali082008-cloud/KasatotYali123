@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SingInWorkout.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SingInWorkout.Views"
+    Title="MyNavigation">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontSize="24"
+                FontFamily="MaterialIcons"
+                TextColor="Black"
+                Text="&#xe9ba;"
+                HorizontalOptions="Start" />
+
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                Command="{Binding AdminLoginCommand}"
+                FontSize="24"
+                FontFamily="MaterialIcons"
+                TextColor="Black"
+                Text="&#xf02e;"
+                HorizontalOptions="Start"
+                IsVisible="True" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SingInWorkout.Views.SignInPage"
+             xmlns:views="clr-namespace:SingInWorkout.ViewModels"
+             x:DataType="views:SignInViewModel"
+             NavigationPage.HasBackButton="False"
+             Title="SignInPage">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="Purple"/>
+            <GradientStop Offset="0.5" Color="#3a7bd5"/>
+            <GradientStop Offset="1.0" Color="Purple"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="*, Auto" Padding="20">
+
+        <ScrollView Grid.Row="0" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="25" VerticalOptions="Center">
+
+                <Label FontAttributes="Bold"
+                       FontSize="25"
+                       HorizontalOptions="Center"
+                       Text="כניסה"
+                       TextColor="Snow" />
+
+                <Border Padding="10"
+                        Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1">
+                    <Entry Text="{Binding UserName}"
+                           Keyboard="Email"
+                           FontSize="18"
+                           Placeholder="Email"
+                           TextColor="Wheat"
+                           ReturnType="Go" />
+                </Border>
+
+                <Border Stroke="#ccc"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="1">
+                    <Grid Padding="10"
+                          ColumnDefinitions="*,Auto"
+                          VerticalOptions="Center">
+                        <Entry Text="{Binding UserPassword}"
+                               BackgroundColor="Transparent"
+                               FontSize="18"
+                               IsPassword="{Binding EntryAsPassword}"
+                               Placeholder="סיסמה"
+                               TextColor="Wheat"
+                               VerticalOptions="Center" />
+
+                        <Button Margin="5,0,0,0"
+                                Padding="0"
+                                BackgroundColor="Transparent"
+                                FontSize="24"
+                                Grid.Column="1"
+                                HorizontalOptions="End"
+                                FontFamily="MaterialIcons"
+                                Text="{Binding PassIcon}"
+                                TextColor="White"
+                                VerticalOptions="Center"
+                                Command="{Binding ShowPasswordCommand}" />
+                    </Grid>
+                </Border>
+
+                <Button CornerRadius="8"
+                        FontSize="18"
+                        HeightRequest="50"
+                        Text="חיבור"
+                        TextColor="White"
+                        IsEnabled="{Binding IsSignInButtonEnabled}"
+                        Command="{Binding SignInCommand}"/>
+
+                <HorizontalStackLayout Spacing="10"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center">
+                    <CheckBox IsChecked="{Binding RememberMeChecked}" Color="White"/>
+                    <Label Text="Remember me" VerticalOptions="Center" TextColor="wheat" FontSize="16"/>
+                </HorizontalStackLayout>
+
+                <Label FontSize="18"
+                       HorizontalTextAlignment="Center"
+                       IsVisible="{Binding SignInMessageVisible}"
+                       Text="{Binding LoginMessage}"
+                       TextColor="Red" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="אין לך חשבון? הירשם כאן"
+                Command="{Binding NavigateToSignUpCommand}"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontAttributes="Bold"
+                Margin="0,10,0,10" />
+    </Grid>
+
+</ContentPage>
